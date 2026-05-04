@@ -4,6 +4,10 @@ const translations = {
         // 头部
         'app_title': '极简打卡',
         'add_goal_btn': '+ 添加目标',
+        'pin_btn': '置顶',
+        'pinned': '已置顶',
+        'unpin_btn': '取消置顶',
+        'unpinned': '已取消置顶',
 
         // 主内容区
         'empty_title': '还没有创建任何目标',
@@ -155,6 +159,10 @@ const translations = {
         // 头部
         'app_title': '極簡打卡',
         'add_goal_btn': '+ 添加目標',
+        'pin_btn': '置頂',
+        'pinned': '已置頂',
+        'unpin_btn': '取消置頂',
+        'unpinned': '已取消置頂',
 
         // 主内容区
         'empty_title': '還沒有創建任何目標',
@@ -300,6 +308,10 @@ const translations = {
         // Header
         'app_title': 'SimpleList',
         'add_goal_btn': '+ Add Goal',
+        'pin_btn': 'Pin',
+        'pinned': 'Pinned',
+        'unpin_btn': 'Unpin',
+        'unpinned': 'Unpinned',
 
         // Main content
         'empty_title': 'No goals created yet',

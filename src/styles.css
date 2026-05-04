@@ -243,6 +243,15 @@ body {
     border-left: 4px solid var(--primary-color);
 }
 
+.goal-card.pinned {
+    border-left: 4px solid #FF9800;
+    background-color: rgba(255, 152, 0, 0.05);
+}
+
+[data-theme="dark"] .goal-card.pinned {
+    background-color: rgba(255, 152, 0, 0.1);
+}
+
 .goal-header {
     display: flex;
     justify-content: space-between;
@@ -1297,6 +1306,26 @@ body {
 
 .btn-share:hover {
     background-color: #388E3C;
+    transform: translateY(-1px);
+}
+
+.btn-pin {
+    background-color: #FF9800;
+    color: white;
+}
+
+.btn-pin:hover {
+    background-color: #F57C00;
+    transform: translateY(-1px);
+}
+
+.btn-unpin {
+    background-color: #9E9E9E;
+    color: white;
+}
+
+.btn-unpin:hover {
+    background-color: #757575;
     transform: translateY(-1px);
 }
 

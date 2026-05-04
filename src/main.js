@@ -357,7 +357,8 @@ class SimpleList {
             startDate,
             endDate,
             createdAt: new Date().toISOString(),
-            isActive: true
+            isActive: true,
+            pinned: false
         };
 
         this.goals.push(goal);
@@ -387,6 +388,12 @@ class SimpleList {
 
         const activeGoals = this.goals.filter(goal => goal.isActive);
 
+        activeGoals.sort((a, b) => {
+            if (a.pinned && !b.pinned) return -1;
+            if (!a.pinned && b.pinned) return 1;
+            return 0;
+        });
+
         container.innerHTML = activeGoals.map(goal => {
             const todayRecord = this.getTodayRecord(goal.id);
             const progress = todayRecord ? todayRecord.count : 0;
@@ -401,10 +408,16 @@ class SimpleList {
                 (window.languageManager ? window.languageManager.getText('completed') : '已完成') :
                 '+ ' + (window.languageManager ? window.languageManager.getText('check_in_btn') : '打卡');
 
+            const isPinned = goal.pinned;
+            const pinBtnText = isPinned
+                ? (window.languageManager ? window.languageManager.getText('unpin_btn') : '取消置顶')
+                : (window.languageManager ? window.languageManager.getText('pin_btn') : '置顶');
+            const deleteBtnText = window.languageManager ? window.languageManager.getText('delete_goal_btn') : '删除';
+
             return `
-                <div class="goal-card ${isCompleted ? 'completed' : ''}" data-goal-id="${goal.id}">
+                <div class="goal-card ${isCompleted ? 'completed' : ''} ${isPinned ? 'pinned' : ''}" data-goal-id="${goal.id}">
                     <div class="goal-header">
-                        <div class="goal-name">${goal.name}</div>
+                        <div class="goal-name">${isPinned ? '📌 ' : ''}${goal.name}</div>
                         <div class="goal-status ${isCompleted ? 'completed' : 'in-progress'}">
                             ${goalStatusText}
                         </div>
@@ -425,6 +438,10 @@ class SimpleList {
                             onmouseleave="this.classList.remove('pulse')">
                         ${checkInBtnText}
                     </button>
+                    <div class="goal-actions">
+                        <button class="btn-small ${isPinned ? 'btn-unpin' : 'btn-pin'}" data-action="pin" data-goal-id="${goal.id}">📌 ${pinBtnText}</button>
+                        <button class="btn-small btn-delete" data-action="delete" data-goal-id="${goal.id}">🗑️ ${deleteBtnText}</button>
+                    </div>
                 </div>
             `;
         }).join('');
@@ -440,6 +457,8 @@ class SimpleList {
                     this.showEditGoalForm(goalId);
                 } else if (action === 'delete') {
                     this.showDeleteGoalConfirm(goalId);
+                } else if (action === 'pin') {
+                    this.pinGoal(goalId);
                 }
             });
         });
@@ -457,7 +476,7 @@ class SimpleList {
         container.querySelectorAll('.goal-card').forEach(card => {
             card.addEventListener('click', (e) => {
                 // 如果点击的是按钮或按钮内部，不触发日历
-                if (e.target.closest('.check-in-btn')) {
+                if (e.target.closest('.check-in-btn') || e.target.closest('.goal-actions')) {
                     return;
                 }
 
@@ -971,6 +990,21 @@ class SimpleList {
         
         const deletedText = window.languageManager ? window.languageManager.getText('deleted') : '已删除';
             this.showToast(`目标"${goal.name}"${deletedText}`);
+    }
+
+    // 置顶/取消置顶目标
+    pinGoal(goalId) {
+        const goal = this.goals.find(g => g.id === goalId);
+        if (!goal) return;
+
+        goal.pinned = !goal.pinned;
+        this.saveData();
+        this.renderGoals();
+
+        const msg = goal.pinned
+            ? (window.languageManager ? window.languageManager.getText('pinned') : '已置顶')
+            : (window.languageManager ? window.languageManager.getText('unpinned') : '已取消置顶');
+        this.showToast(`"${goal.name}"${msg}`);
     }
 
     // 显示编辑目标表单
