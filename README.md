@@ -126,7 +126,6 @@ simplelist/
 - **前端**：HTML5, CSS3, JavaScript (ES6+)
 - **后端**：Rust
 - **构建工具**：Tauri CLI
-- **测试**：Trae+Kimi K2+Puppeteer
 
 ### 开发命令
 ```bash

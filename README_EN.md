@@ -126,7 +126,6 @@ simplelist/
 - **Frontend**: HTML5, CSS3, JavaScript (ES6+)
 - **Backend**: None
 - **Build Tool**: Tauri CLI
-- **Testing**: Trae+Kimi K2+Puppeteer
 
 ### Development Commands
 ```bash
